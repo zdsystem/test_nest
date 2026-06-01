@@ -22,10 +22,9 @@ export class TransformInterceptor<T> implements NestInterceptor<
     context: ExecutionContext,
     next: CallHandler,
   ): Observable<Response<T>> {
-    const response = context.switchToHttp().getResponse();
     return next.handle().pipe(
       map((data) => ({
-        code: response.statusCode || 200,
+        code: 200,
         message: 'success',
         data: data !== undefined ? data : null,
       })),

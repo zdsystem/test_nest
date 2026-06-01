@@ -17,8 +17,8 @@ export class AuthController {
 
   @Public()
   @ApiOperation({ summary: '新用户注册' })
-  @ApiResponse({ status: 201, description: '注册成功' })
-  @ApiResponse({ status: 400, description: '参数验证失败' })
+  @ApiResponse({ status: 200, description: '注册成功' })
+  @ApiResponse({ status: 403, description: '参数验证失败' })
   @ApiResponse({ status: 409, description: '邮箱已被注册' })
   @Post('register')
   async register(@Body() createUserDto: CreateUserDto) {
@@ -29,8 +29,8 @@ export class AuthController {
   @UseGuards(LocalAuthGuard)
   @ApiOperation({ summary: '用户登录（账号密码）' })
   @ApiBody({ type: LoginDto })
-  @ApiResponse({ status: 201, description: '登录成功，返回 JWT 令牌' })
-  @ApiResponse({ status: 401, description: '邮箱或密码错误' })
+  @ApiResponse({ status: 200, description: '登录成功，返回 JWT 令牌' })
+  @ApiResponse({ status: 403, description: '邮箱或密码错误' })
   @Post('login')
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async login(@Request() req, @Body() _loginDto: LoginDto) {

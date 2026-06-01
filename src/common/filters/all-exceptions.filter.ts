@@ -7,6 +7,8 @@ import {
   Logger,
 } from '@nestjs/common';
 
+import { ZodValidationException } from 'nestjs-zod';
+
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger(AllExceptionsFilter.name);
@@ -23,7 +25,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     let message = 'Internal server error';
 
-    if (exception instanceof HttpException) {
+    if (exception instanceof ZodValidationException) {
+      const zodError = exception.getZodError() as any;
+      const firstIssue = zodError.issues[0];
+      const errorField = firstIssue?.path?.join('.') || 'unknown';
+      message = `参数 [${errorField}] 校验失败: ${firstIssue?.message || '格式不正确'}`;
+    } else if (exception instanceof HttpException) {
       const res = exception.getResponse();
       if (typeof res === 'object') {
         message = (res as any).message || exception.message;

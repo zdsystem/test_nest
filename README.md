@@ -80,8 +80,8 @@ pnpm run start:dev
 服务成功启动后，控制台会输出如下提示：
 ```text
 🚀 服务已启动！
-👉 接口基地址: http://localhost:3000/api
-👉 Swagger API 文档地址: http://localhost:3000/api-docs
+👉 接口基地址: http://localhost:3001/api
+👉 Swagger API 文档地址: http://localhost:3001/api-docs
 ```
 
 ---
@@ -89,7 +89,7 @@ pnpm run start:dev
 ## 📝 接口调试与玩法指引
 
 ### 1. 访问 API 文档
-打开浏览器访问 [http://localhost:3000/api-docs](http://localhost:3000/api-docs)，您将看到美观大气的 Swagger 交互文档。
+打开浏览器访问 [http://localhost:3001/api-docs](http://localhost:3001/api-docs)，您将看到美观大气的 Swagger 交互文档。
 
 ### 2. 账号注册
 1. 在 Swagger 中展开 `POST /api/auth/register` (新用户注册)。
